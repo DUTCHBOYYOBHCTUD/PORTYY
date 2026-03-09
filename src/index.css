@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: #0a0a0f;
+  color: #e8f7ff;
+  font-family: 'Rajdhani', sans-serif;
+  overflow: hidden;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+.scanline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.glass {
+  backdrop-filter: blur(8px);
+  background: linear-gradient(135deg, rgba(0, 247, 255, 0.12), rgba(154, 77, 255, 0.08));
+  border: 1px solid rgba(0, 247, 255, 0.25);
+}
+
+.glitch {
+  animation: glitch 1.8s infinite;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 1px 0 #00f7ff, -1px 0 #ff2bd6; }
+  25% { text-shadow: -1px -1px #00f7ff, 1px 1px #ff2bd6; }
+  50% { text-shadow: 1px 1px #00ff9c, -1px -1px #ff2bd6; }
+  75% { text-shadow: -2px 0 #9a4dff, 2px 0 #00f7ff; }
+  100% { text-shadow: 1px 0 #00f7ff, -1px 0 #ff2bd6; }
+}
